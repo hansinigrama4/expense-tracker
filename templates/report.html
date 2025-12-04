@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Report</title>
+</head>
+<body>
+
+<h1>Monthly Expense Report</h1>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Month</th>
+        <th>Total Spending</th>
+    </tr>
+
+    {% for r in results %}
+    <tr>
+        <td>{{ r.month }}-{{ r.year }}</td>
+        <td>₹{{ "%.2f"|format(r.total) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker (Partial)</title>
+</head>
+<body>
+
+    <h1>Expense Tracker – Partial Build</h1>
+
+    <!-- Add Category Form -->
+    <h2>Add Category</h2>
+    <form method="POST" action="/add-category">
+        <input type="text" name="name" placeholder="Category name" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- Add Expense Form -->
+    <h2>Add Expense</h2>
+    <form method="POST" action="/add-expense">
+        <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+        <input type="date" name="date" required>
+
+        <select name="category_id" required>
+            {% for c in categories %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="text" name="note" placeholder="Note (optional)">
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <!-- Expenses List -->
+    <h2>Expenses</h2>
+    <ul>
+        {% for e in expenses %}
+        <li>
+            {{ e.date }} — ₹{{ e.amount }} : {{ e.note }}
+            <!-- Delete link -->
+            <a href="/delete-expense/{{ e.id }}" style="color:red; margin-left:8px;">
+                [Delete]
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/report">View Monthly Report</a>
+
+</body>
+</html>
